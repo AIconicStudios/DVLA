@@ -8,7 +8,7 @@ A no-install web app that teaches and tests everything for the driving theory an
 - Speed limits and stopping distances in km/h; km/h speed-limit signs; mirrored roundabout, keep-right and two-way signs.
 - Documents and law: insurance, roadworthy certificate, safety kit (fire extinguisher, triangle, first aid kit), 0.08% alcohol limit, phones, seatbelts.
 - Ghana road hazards (trotros, okadas, pedestrians, potholes, harmattan, rainy season, unlit vehicles) and emergency numbers 112 / 191 / 192 / 193.
-- 80+ Ghana-specific questions and a 40-question practice exam (app's own format; DVLA sets the official one).
+- 70+ Ghana-specific questions and a 40-question practice exam (app's own format; DVLA sets the official one).
 
 Open `index.html` in a browser (or host the folder anywhere static). On a phone, "Add to Home Screen" to use it like an app.
 
