@@ -165,6 +165,7 @@
       const size = t.length <= 2 ? 48 : t.length <= 3 ? 38 : t.length <= 5 ? 26 : 22;
       inner = txt(t, size, 50, 'currentColor');
     } else inner = SYM[sym] || '';
+    if (sg[6] === 'mirror') inner = `<g transform="translate(100 0) scale(-1 1)">${inner}</g>`;
     let body;
     if (shape === 'rect-b') body = SHAPES.rect(inner, BLUE);
     else if (shape === 'rect-g') body = SHAPES.rect(inner.replace('fill="currentColor"', `fill="${YEL}"`), GREEN);
@@ -181,5 +182,23 @@
     pos: { name: 'Positive instructions', note: 'Blue circles tell you what you MUST do.' },
     info: { name: 'Information signs', note: 'Rectangles inform: blue on motorways and local roads, green on primary routes, brown for tourist attractions.' },
   };
-  window.SIGNS = raw.map((r) => ({ id: r[0], cat: r[1], name: r[4], means: r[5], svg: render(r) }));
+  // UK-only signs, and Ghana versions (km/h limits; mirrored where direction matters because Ghana drives on the right)
+  const UK_ONLY = ['o-20', 'o-30', 'o-40', 'o-50', 'o-nsl', 'i-primary', 'i-tourist', 'p-min30', 'p-keepl', 'w-round', 'p-mini', 'w-2way'];
+  const GH = [
+    ['gh-30', 'order', C, 't:30', '30 km/h speed limit', 'Maximum speed 30 km/h, often near schools and busy streets.'],
+    ['gh-50', 'order', C, 't:50', '50 km/h speed limit', 'Maximum speed 50 km/h: the usual limit in built-up areas.'],
+    ['gh-80', 'order', C, 't:80', '80 km/h speed limit', 'Maximum speed 80 km/h.'],
+    ['gh-100', 'order', C, 't:100', '100 km/h speed limit', 'Maximum speed 100 km/h, on some highways and motorways.'],
+    ['gh-keepr', 'pos', B, 'keepL', 'Keep right', 'Keep to the right of the sign, e.g. at a traffic island or road works.', 'mirror'],
+    ['gh-round', 'warn', W, 'round', 'Roundabout ahead', 'Roundabout ahead. Go round anticlockwise and give way to traffic already on the roundabout, coming from your left.', 'mirror'],
+    ['gh-mini', 'pos', B, 'mini', 'Mini-roundabout', 'Mini-roundabout: go round anticlockwise and give way to traffic from the left.', 'mirror'],
+    ['gh-2way', 'warn', W, 'twoway', 'Two-way traffic ahead', 'Two-way traffic straight ahead, often where a dual carriageway or one-way section ends. Keep right.', 'mirror'],
+  ];
+  const make = (r) => ({ id: r[0], cat: r[1], name: r[4], means: r[5], svg: render(r) });
+  const shared = raw.filter((r) => !UK_ONLY.includes(r[0]));
+  window.SIGN_SETS = {
+    uk: raw.map(make),
+    gh: [...shared.filter((r) => r[1] === 'warn'), GH[5], GH[7], ...GH.slice(0, 4), ...shared.filter((r) => r[1] !== 'warn'), GH[4], GH[6]].map(make),
+  };
+  window.SIGNS = window.SIGN_SETS.uk;
 })();

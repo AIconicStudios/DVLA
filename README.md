@@ -1,6 +1,14 @@
-# Road Ready – UK learner driver coach
+# Road Ready – learner driver coach (UK and Ghana)
 
-A no-install web app that teaches and tests everything for the UK driving theory and practical tests.
+A no-install web app that teaches and tests everything for the driving theory and practical tests. Choose **United Kingdom** or **Ghana** on first launch (or from the flag in the top bar): rules, speed units, signs, lessons, questions and the mock exam all switch to that country.
+
+## Ghana mode
+- Drive-on-the-right lessons: junctions, roundabouts (anticlockwise, give way to the left), overtaking on the left, left-shoulder blind spot.
+- Getting a licence with DVLA Ghana (Ghana Card, licensed driving school, learner's licence, theory, yard and road tests).
+- Speed limits and stopping distances in km/h; km/h speed-limit signs; mirrored roundabout, keep-right and two-way signs.
+- Documents and law: insurance, roadworthy certificate, safety kit (fire extinguisher, triangle, first aid kit), 0.08% alcohol limit, phones, seatbelts.
+- Ghana road hazards (trotros, okadas, pedestrians, potholes, harmattan, rainy season, unlit vehicles) and emergency numbers 112 / 191 / 192 / 193.
+- 80+ Ghana-specific questions and a 40-question practice exam (app's own format; DVLA sets the official one).
 
 Open `index.html` in a browser (or host the folder anywhere static). On a phone, "Add to Home Screen" to use it like an app.
 
